@@ -1027,7 +1027,7 @@ AI Smart Detection
 </div>
 <div class="hero-feat">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-9:16 Portrait Format
+4:3 HD Format
 </div>
 <div class="hero-feat">
 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
@@ -1115,14 +1115,44 @@ Upar se login karein
 <label for="offset">Start second (0 = shuru se)</label>
 <input id="offset" type="number" min="0" value="0">
 </div>
-<div>
-<label for="mode">Portrait format</label>
-<select id="mode"><option value="blur">Poori screen dikhayen (video beech mn, blur background) - tavsiya</option><option value="crop">Center crop (kinare kat jayenge)</option></select>
-</div>
+<div><p class="sub" style="margin:6px 0;font-size:.82rem">Video hamesha <strong>4:3</strong> mein banti hai aur <strong>poori frame</strong> dikhati hai (kuch nahi katta). Upar neeche ki patti mein aap ka logo aata hai.</p></div>
 
-<div>
-<label for="res">Export size</label>
-<select id="res"><option value="1080">1080 x 1920 (YouTube/TikTok/FB upload ke liye, tavsiya)</option><option value="720">720 x 1280 (tez, kam quality)</option></select>
+<div class="full" id="exportPanel">
+<label style="margin-top:0">Video ka rukh (orientation) - apni marzi chunen</label>
+<div class="seg" id="orientSeg"><button type="button" data-o="9:16">Portrait 9:16 (Shorts / Reels / TikTok)</button><button type="button" data-o="16:9">Landscape 16:9 (YouTube)</button></div>
+<p class="sub" style="margin:8px 0 0;font-size:.82rem">Default "Poori frame" hai: screen ka koi hissa nahi katta, upar clip ka title aur neeche aap ka handle aata hai. Zyada bara video chahiye to "Screen bhar dein" ya Landscape chunen.</p>
+<label style="margin-top:14px">Social media presets (ek click mein export settings)</label>
+<div class="seg" id="presetSeg"></div>
+<p class="sub" id="presetNote" style="margin:8px 0 0;font-size:.82rem"></p>
+<div class="form-grid" style="margin-top:6px">
+<div><label for="exAspect">Aspect ratio</label>
+<select id="exAspect"><option value="9:16" selected>9:16 (Shorts / Reels / TikTok)</option><option value="16:9">16:9 (landscape)</option><option value="1:1">1:1 (square)</option><option value="4:3">4:3</option></select></div>
+<div><label for="exRes">Resolution</label>
+<select id="exRes"><option value="720">720p (HD)</option><option value="1080" selected>1080p (Full HD)</option><option value="1440">1440p (2K) - sirf bari source par</option><option value="2160">4K - sirf 4K source par</option></select></div>
+<div><label for="exFps">Frame rate</label>
+<select id="exFps"><option value="auto" selected>Auto (source 60 ho to 60, warna source jaisa)</option><option value="30">30 FPS</option><option value="60">60 FPS</option></select></div>
+<div><label for="exFit">Frame ka tareeqa</label>
+<select id="exFit"><option value="fit" selected>Poori frame (tavsiya: kuch nahi katta, title ke sath)</option><option value="auto">Auto (apne aap faisla)</option><option value="fill">Screen bhar dein (kinare kat sakte hain)</option></select></div>
+<div><label for="exCrop">Crop ki jagah (jab kinare katen)</label>
+<select id="exCrop"><option value="auto" selected>Auto (jahan harkat/tafseel ho)</option><option value="left">Left (bayen taraf ka hissa)</option><option value="center">Center (beech ka hissa)</option><option value="right">Right (dayen taraf ka hissa)</option></select></div>
+<div><label for="exFmt">Format</label>
+<select id="exFmt" disabled><option>MP4</option></select></div>
+<div><label for="exCodec">Video codec</label>
+<select id="exCodec"><option value="h264" selected>H.264 (sab jagah chalta hai)</option><option value="h265">H.265 / HEVC</option></select></div>
+<div><label for="exBr">Video bitrate</label>
+<select id="exBr"><option value="8">8 Mbps</option><option value="10">10 Mbps</option><option value="12" selected>12 Mbps (tavsiya)</option><option value="15">15 Mbps</option><option value="20">20 Mbps</option></select></div>
+<div><label for="exAc">Audio codec</label>
+<select id="exAc" disabled><option>AAC</option></select></div>
+<div><label for="exAq">Audio quality</label>
+<select id="exAq"><option value="128">128 kbps</option><option value="192" selected>192 kbps (tavsiya)</option><option value="256">256 kbps</option><option value="320">320 kbps (sab se behtar)</option></select></div>
+</div>
+<p class="sub" id="exEst" style="margin:10px 0 0;font-size:.82rem"></p>
+<p class="sub" style="margin:4px 0 0;font-size:.72rem;opacity:.7">Build: 03-Dec-2026 (poori-frame engine v4)</p>
+<div class="row" id="dirRow" style="align-items:center">
+<button id="pickDir" type="button">Save folder chunen</button>
+<span class="sub" id="dirName" style="margin:0"></span>
+<label style="display:flex;gap:6px;align-items:center;margin:0;font-weight:400;text-transform:none"><input id="autoSave" type="checkbox" style="width:auto" disabled>Clip banne par is folder mein khud save karein</label>
+</div>
 </div>
 <div>
 <label for="hook">Hook text (optional)</label>
@@ -1148,7 +1178,7 @@ Upar se login karein
 </div>
 <div>
 <label for="logoSize" style="margin-top:0">Size</label>
-<select id="logoSize"><option value="0.18">Chhota</option><option value="0.22" selected>Darmiyana</option><option value="0.26">Bara</option></select>
+<select id="logoSize"><option value="0.075">Chhota</option><option value="0.10" selected>Darmiyana</option><option value="0.14">Bara</option></select>
 </div>
 </div>
 <div class="logo-fields-row">
@@ -1197,10 +1227,10 @@ Upar se login karein
 </div>
 
 <div id="plan" class="sub" style="margin-top:14px"></div>
-<div class="row"><button id="make" class="main" type="button" disabled>Video clips banayen (download ke liye)</button><button id="cancel" type="button" hidden>Rok dein</button></div>
+<div class="row"><button id="make" class="main" type="button" disabled>Approved clips export karein</button><button id="cancel" type="button" hidden>Rok dein</button></div>
 <progress id="bar" value="0" max="1" hidden></progress>
 <div id="status" role="status"></div>
-<p class="sub" style="margin-top:10px;font-size:.82rem">Clips real-time mn record hote hain, is liye 5 clips x 30 second = lagbhag 2.5 minute. Is dauran ye tab khula aur samne rakhein.</p>
+<p class="sub" style="margin-top:10px;font-size:.82rem">Clips real-time mn record hote hain, is liye 5 clips x 30 second = lagbhag 2.5 minute. Agar aap tab badlen ge to recording ruk jayegi aur wapas aane par jari rahegi (clip ki lambai theek rahegi).</p>
 </div>
 
 <div class="card">
@@ -1236,7 +1266,7 @@ function showToast(msg,type){
   var icon=type==='err'
     ?'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>'
     :'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
-  t.innerHTML=icon+msg;
+  t.innerHTML=icon;var sp=document.createElement('span');sp.textContent=msg;t.appendChild(sp);
   document.body.appendChild(t);
   setTimeout(function(){t.remove()},3000);
 }
@@ -1374,7 +1404,7 @@ var _sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 var $=function(id){return document.getElementById(id)};
 var fileIn=$('file'),prev=$('preview'),makeBtn=$('make'),cancelBtn=$('cancel'),statusEl=$('status'),bar=$('bar'),clipsEl=$('clips'),zipBtn=$('zip'),planEl=$('plan');
 var srcUrl=null,srcFile=null,srcName='',duration=0,busy=false,cancelled=false,all=[];
-var nClips=3,dur=15,aiSegs=null,curHook='',curThumb='',lastThumbs=null;
+var nClips=3,dur=15,aiSegs=null,curHook='',curThumb='',lastThumbs=null,lastLen=0;
 
 function say(t,c){statusEl.textContent=t;statusEl.className=c||''}
 
@@ -1391,7 +1421,7 @@ function seg(id,vals,cur,cb,custom){
   });
   var inp=null;
   if(custom){inp=document.createElement('input');inp.type='number';inp.min='3';inp.placeholder='Apna';inp.setAttribute('aria-label','Apne second');
-    inp.oninput=function(){var n=parseInt(inp.value,10);if(n>=3){cb(n);paint()}};box.appendChild(inp)}
+    inp.oninput=function(){var n=parseInt(inp.value,10);if(n>=3&&n<=300){cb(n);paint()}};box.appendChild(inp)}
   function paint(){Array.prototype.forEach.call(box.querySelectorAll('button'),function(b){b.classList.toggle('on',+b.dataset.v===(id==='countSeg'?nClips:dur))});updatePlan()}
   paint();
 }
@@ -1403,8 +1433,8 @@ function plan(){
   var avail=duration-off;
   if(!duration)return {err:'Pehle video chunen.'};
   if(avail<=3)return {err:'Shuru ka second video se bara hai.'};
-  var d=Math.min(dur,avail),n=nClips,note='';
-  if(d<dur)note=' (video chhoti hai, clip '+d.toFixed(0)+'s ka kiya)';
+  var lim=presetMax||1e9,d=Math.min(dur,avail,lim),n=nClips,note='';
+  if(d<dur)note=(lim<Math.min(dur,avail))?' (preset ki hadd '+lim+'s)':' (video chhoti hai, clip '+d.toFixed(0)+'s ka kiya)';
   var maxN=Math.max(1,Math.floor(avail/d));
   if(n>maxN){n=maxN;note+=' (itni video mn sirf '+n+' alag clips banenge)'}
   var segs=[];
@@ -1415,6 +1445,7 @@ function plan(){
   return {segs:segs,d:d,n:n,note:note};
 }
 function updatePlan(){
+  updateEst();
   var p=plan();
   if(p.err){planEl.textContent=p.err;return}
   var tot=p.n*p.d;
@@ -1426,8 +1457,8 @@ $('offset').addEventListener('input',updatePlan);
 function loadFile(f){
   if(!f)return;
   if(srcUrl)URL.revokeObjectURL(srcUrl);
-  srcUrl=URL.createObjectURL(f);srcFile=f;srcName=f.name;
-  prev.onloadedmetadata=function(){duration=prev.duration;updatePlan();var big=prev.videoWidth>1920;if(big)$('res').value='720';say('Video tayyar hai: '+f.name+' ('+Math.floor(duration/60)+' minute '+Math.round(duration%60)+' second, '+prev.videoWidth+'x'+prev.videoHeight+', '+(f.size/1048576).toFixed(0)+' MB)'+(big?'. Ye video 1080p se bari (4K) hai, is liye export size 720 kar diya hai taake app band na ho.':''),'ok')};
+  srcUrl=URL.createObjectURL(f);srcFile=f;srcName=f.name;duration=0;srcFps=0;updatePlan();
+  prev.onloadedmetadata=function(){duration=prev.duration;updatePlan();var big=prev.videoWidth>1920;refreshResOptions();detectSrcFps();say('Video tayyar hai: '+f.name+' ('+Math.floor(duration/60)+' minute '+Math.round(duration%60)+' second, '+prev.videoWidth+'x'+prev.videoHeight+', '+(f.size/1048576).toFixed(0)+' MB)'+(big?'. Ye video 1080p se bari (4K) hai. Agar recording ke dauran app band ho to Export size 720p rakhein.':'')+(prev.videoHeight>prev.videoWidth?'. Ye video pehle se portrait hai (shayad purana exported clip). Agar is mein logo pehle se laga hai to neeche "Logo dikhayen" band karein, warna 2 logo aa jayenge.':''),'ok')};
   prev.onerror=function(){duration=0;makeBtn.disabled=true;$('analyze').disabled=true;say('Ye video app ke andar load nahi ho rahi'+(prev.error?' [Code '+prev.error.code+': '+(prev.error.message||'no message')+']':'')+'. Ye screenshot mujhe bhej dein.','bad');updatePlan()};
   prev.src=srcUrl;prev.style.display='block';
   makeBtn.disabled=false;$('analyze').disabled=false;aiSegs=null;$('aiList').innerHTML='';
@@ -1448,34 +1479,205 @@ function pickMime(){
   return '';
 }
 
-makeBtn.addEventListener('click',async function(){
+// ---- Export presets & settings ----
+var PRESETS={
+  tiktok:{n:'TikTok',ar:'9:16',res:'1080',fps:'auto',codec:'h264',br:'12',aq:'192',max:60,note:'TikTok preset: 9:16, 1080x1920, MP4, H.264, AAC, FPS source ke mutabiq (60 tak), 12 Mbps. Har clip ki hadd 60 second.'},
+  reels:{n:'Facebook Reels',ar:'9:16',res:'1080',fps:'auto',codec:'h264',br:'12',aq:'192',max:0,note:'Facebook Reels preset: 9:16, 1080x1920, MP4, H.264, AAC, FPS source ke mutabiq (60 tak), 12 Mbps.'},
+  shorts:{n:'YouTube Shorts',ar:'9:16',res:'1080',fps:'auto',codec:'h264',br:'12',aq:'192',max:60,note:'YouTube Shorts preset: 9:16, 1080x1920, MP4, H.264, AAC, FPS source ke mutabiq (60 tak), 12 Mbps. Har clip ki hadd 60 second.'},
+  universal:{n:'Universal Short',ar:'9:16',res:'1080',fps:'30',codec:'h264',br:'12',aq:'192',max:60,note:'Universal preset (TikTok, Reels, Shorts teeno par chalne wala): 9:16, 1080x1920, 30 FPS, MP4, H.264, AAC 192 kbps, 12 Mbps, har clip 60 second tak.'}
+};
+var presetKey='custom',presetMax=0,srcFps=0,curEx=null,curFps=30,saveDir=null,lastVer=null,lastFps=0,curTitle='';
+function getExport(){
+  return {ar:$('exAspect').value,res:+$('exRes').value,fps:$('exFps').value,codec:$('exCodec').value,mbps:+$('exBr').value,abps:(+$('exAq').value)*1000,fit:$('exFit').value,crop:$('exCrop').value,max:presetMax};
+}
+function dimsFor(ex){
+  var a=ex.ar.split(':'),aw=+a[0],ah=+a[1],S=ex.res,W,H;
+  if(aw>=ah){H=S;W=Math.round(S*aw/ah/2)*2}else{W=S;H=Math.round(S*ah/aw/2)*2}
+  return {W:W,H:H};
+}
+function autoFps(){var f=srcFps;if(!f)return 30;if(f>=50)return 60;if(f>=28)return 30;return Math.max(15,Math.round(f))}
+function chooseFps(ex){return ex.fps==='auto'?autoFps():(+ex.fps)}
+function h264Level(W,H,fps){
+  var mbs=Math.ceil(W/16)*Math.ceil(H/16),rate=mbs*fps;
+  if(mbs>36864||rate>983040)return '34';
+  if(mbs>22080||rate>589824)return '33';
+  if(mbs>8704||rate>522240)return '32';
+  if(mbs>8192||rate>245760)return '2A';
+  return '28';
+}
+function mimeList(ex,W,H,fps){
+  if(ex.codec==='h265')return ['video/mp4;codecs=hvc1.1.6.L153.B0,mp4a.40.2','video/mp4;codecs=hvc1.1.6.L120.B0,mp4a.40.2','video/mp4;codecs=hev1.1.6.L120.B0,mp4a.40.2','video/mp4;codecs=hvc1,mp4a.40.2'];
+  var L=h264Level(W,H,fps);
+  return ['video/mp4;codecs=avc1.6400'+L+',mp4a.40.2','video/mp4;codecs=avc1.4D40'+L+',mp4a.40.2','video/mp4;codecs=avc1.42E0'+L+',mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4;codecs=avc3,mp4a.40.2','video/mp4'];
+}
+function pickMimeFor(ex,W,H,fps){
+  if(!window.MediaRecorder)return null;
+  var c=mimeList(ex,W,H,fps),i;
+  for(i=0;i<c.length;i++){if(MediaRecorder.isTypeSupported(c[i]))return {mime:c[i],mp4:true}}
+  var w=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  for(i=0;i<w.length;i++){if(MediaRecorder.isTypeSupported(w[i]))return {mime:w[i],mp4:false}}
+  return {mime:'',mp4:false};
+}
+function h265Supported(){
+  if(!window.MediaRecorder)return false;
+  return mimeList({codec:'h265'},1080,1920,30).some(function(m){return MediaRecorder.isTypeSupported(m)});
+}
+function paintPresets(){
+  Array.prototype.forEach.call($('presetSeg').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.k===presetKey)});
+  $('presetNote').textContent=presetKey==='custom'?'Custom settings (preset ki 60 second wali hadd lagu nahi).':PRESETS[presetKey].note;
+}
+function applyPreset(k){
+  var p=PRESETS[k];if(!p)return;
+  $('exAspect').value=p.ar;$('exRes').value=p.res;$('exFps').value=p.fps;$('exCodec').value=p.codec;$('exBr').value=p.br;$('exAq').value=p.aq;
+  presetKey=k;presetMax=p.max;
+  if($('exCodec').selectedOptions[0]&&$('exCodec').selectedOptions[0].disabled)$('exCodec').value='h264';
+  paintPresets();paintOrient();updatePlan();
+}
+function paintOrient(){var o=$('exAspect').value;Array.prototype.forEach.call($('orientSeg').querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.o===o)})}
+function markCustom(){presetKey='custom';presetMax=0;paintPresets();paintOrient();updatePlan()}
+function refreshResOptions(){
+  var m=Math.max(prev.videoWidth||0,prev.videoHeight||0),sel=$('exRes');
+  Array.prototype.forEach.call(sel.options,function(o){
+    if(o.value==='1440')o.disabled=!(m>=2560);
+    if(o.value==='2160')o.disabled=!(m>=3840);
+  });
+  if(sel.selectedOptions[0]&&sel.selectedOptions[0].disabled)sel.value='1080';
+  updateEst();
+}
+function detectSrcFps(){
+  srcFps=0;
+  try{
+    var v=document.createElement('video');v.src=srcUrl;v.muted=true;v.playsInline=true;v.preload='auto';
+    var done=false,started=false,to=null;
+    var fin=function(){if(done)return;done=true;clearTimeout(to);freeVid(v);updateEst()};
+    to=setTimeout(fin,6000);
+    v.onerror=fin;
+    v.onloadedmetadata=function(){v.currentTime=Math.min(5,(v.duration||5)/3)};
+    v.onseeked=function(){
+      if(started)return;started=true;
+      v.play().then(function(){
+        var q0=v.getVideoPlaybackQuality?v.getVideoPlaybackQuality().totalVideoFrames:0,m0=v.currentTime;
+        setTimeout(function(){
+          try{var q1=v.getVideoPlaybackQuality().totalVideoFrames,m1=v.currentTime;if(m1-m0>0.5)srcFps=(q1-q0)/(m1-m0)}catch(_){}
+          fin();
+        },1500);
+      }).catch(fin);
+    };
+  }catch(_){}
+}
+function approvedList(){return (aiSegs&&aiSegs.length)?aiSegs.filter(function(c){return c.ok!==false}):null}
+function updateEst(){
+  var el=$('exEst');if(!el)return;
+  var ex=getExport(),dm=dimsFor(ex),fps=chooseFps(ex),p=plan(),ap=approvedList();
+  var info='Output: '+dm.W+' x '+dm.H+', '+fps+' FPS'+(ex.fps==='auto'?(srcFps?' (source lagbhag '+Math.round(srcFps)+' FPS)':' (source ka FPS pata nahi, 30 liya)'):'')+', MP4 '+(ex.codec==='h265'?'H.265':'H.264')+', '+ex.mbps+' Mbps, AAC '+(ex.abps/1000)+' kbps.';
+  if(ex.fps==='60'&&srcFps&&srcFps<45)info+=' Note: source lagbhag '+Math.round(srcFps)+' FPS hai, 60 chunne se asal smoothness nahi barhti.';
+  if((ex.fit==='fill'||ex.fit==='auto')&&prev.videoWidth&&prev.videoHeight){
+    var va9=prev.videoWidth/prev.videoHeight,ta9=dm.W/dm.H;
+    if(va9>ta9*1.05)info+=(ex.fit==='auto')?' Auto: screen bharne se lagbhag '+Math.round((1-ta9/va9)*100)+'% hissa kat sakta hai, is liye jis clip mein text/tafseel kinaron par hogi wahan app khud poori frame (upar title, neeche handle ke sath) banayegi.':' Note: screen bharne se video ka lagbhag '+Math.round((1-ta9/va9)*100)+'% hissa (kinaron se) kat jata hai.';
+  }
+  var n,secs;
+  if(ap){n=ap.length;secs=ap.reduce(function(a,c){return a+(ex.max?Math.min(c.d,ex.max):c.d)},0)}
+  else if(!p.err){n=p.n;secs=p.n*p.d}
+  else{el.textContent=info+' Anumani size video chunne ke baad dikhega.';return}
+  var per=n?((ex.mbps*1e6+ex.abps)*(secs/n)/8)/1048576:0;
+  el.textContent=info+' Anumani size: ~'+per.toFixed(0)+' MB har clip, kul ~'+(per*n).toFixed(0)+' MB ('+n+' clip, '+Math.round(secs)+' second). Asal size thora alag ho sakta hai.';
+}
+function initExport(){
+  var seg=$('presetSeg');
+  Object.keys(PRESETS).forEach(function(k){
+    var b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=PRESETS[k].n;b.onclick=function(){applyPreset(k)};seg.appendChild(b);
+  });
+  var cb=document.createElement('button');cb.type='button';cb.dataset.k='custom';cb.textContent='Custom';cb.onclick=markCustom;seg.appendChild(cb);
+  ['exAspect','exRes','exFps','exFit','exCodec','exBr','exAq'].forEach(function(id){$(id).addEventListener('change',markCustom)});
+  if(!h265Supported()){
+    var o=$('exCodec').querySelector('option[value="h265"]');o.disabled=true;o.textContent='H.265 (is browser mein support nahi)';
+  }
+  if(!window.showDirectoryPicker){$('dirRow').style.display='none'}
+  $('pickDir').onclick=async function(){
+    try{
+      saveDir=await window.showDirectoryPicker({mode:'readwrite'});
+      $('dirName').textContent='Folder: '+saveDir.name;$('autoSave').disabled=false;
+    }catch(e){if(e&&e.name!=='AbortError')say('Folder nahi chuna ja saka: '+((e&&e.message)||e),'bad')}
+  };
+  Array.prototype.forEach.call($('orientSeg').querySelectorAll('button'),function(b){
+    b.onclick=function(){
+      if(b.dataset.o===$('exAspect').value)return;
+      $('exAspect').value=b.dataset.o;
+      $('exFit').value=(b.dataset.o==='16:9'&&prev.videoWidth&&prev.videoHeight&&prev.videoWidth/prev.videoHeight<1.2)?'fit':'fit';
+      markCustom();
+    };
+  });
+  refreshResOptions();paintPresets();paintOrient();updatePlan();
+}
+function buildEvenPlan(bp){
+  return bp.segs.map(function(sg,i){
+    var m=templateMeta(i);
+    return {start:sg[0],d:bp.d,title:m.title,hook:m.hook,thumb:m.thumb,desc:m.desc,tags:m.tags,why:'Barabar faasle se',ok:true};
+  });
+}
+async function verifyClip(blob,expected,W,H,hasAudio){
+  var v=document.createElement('video');v.preload='metadata';v.muted=true;
+  var url=URL.createObjectURL(blob),out={ok:false,txt:''};
+  try{
+    await new Promise(function(res,rej){
+      v.onloadedmetadata=res;v.onerror=function(){rej(new Error('video khulti nahi'))};
+      setTimeout(function(){rej(new Error('timeout'))},8000);v.src=url;
+    });
+    var dur=v.duration;
+    if(!isFinite(dur)){
+      await new Promise(function(res){v.onseeked=res;setTimeout(res,3000);v.currentTime=1e7});
+      dur=isFinite(v.duration)?v.duration:v.currentTime;
+    }
+    var okDur=Math.abs(dur-expected)<=Math.max(2.5,expected*0.05),okSize=(v.videoWidth===W&&v.videoHeight===H);
+    out.ok=okDur&&okSize&&hasAudio;
+    out.txt=(out.ok?'✔ Check theek: ':'⚠ Check: ')+dur.toFixed(1)+'s (hona chahiye '+expected.toFixed(0)+'s), '+v.videoWidth+'x'+v.videoHeight+(hasAudio?', awaz shamil':', AWAZ NAHI');
+  }catch(e){out.txt='⚠ Check nahi ho saka: '+((e&&e.message)||e)}
+  try{v.removeAttribute('src');v.load()}catch(_){}
+  URL.revokeObjectURL(url);
+  return out;
+}
+
+makeBtn.addEventListener('click',function(){runExport(null)});
+async function runExport(only){
   if(busy||!srcUrl)return;
   if(!duration){say('Video abhi load nahi hui (0:00). Ye format browser nahi chala raha, usay MP4 (H.264) mn badal kar dobara chunen.','bad');return}
-  var p;
-  if($('pickMode').value==='ai'){
-    if(!aiSegs||!aiSegs.length){say('Pehle "Best clips dhoondein" dabayen.','bad');return}
-    p={segs:aiSegs.map(function(c){return [c.start,c.start+c.d]}),meta:aiSegs};
-  }else{
-    p=plan();if(p.err){say(p.err,'bad');return}
-    p.meta=p.segs.map(function(sg,i){var m=templateMeta(i);return {start:sg[0],d:p.d,title:m.title,hook:m.hook,thumb:m.thumb,desc:m.desc,tags:m.tags}});
-  }
-  var mime=pickMime();
-  if(mime===null||!HTMLCanvasElement.prototype.captureStream){say('Is browser mn recording support nahi. Laptop par Chrome use karein.','bad');return}
-  busy=true;cancelled=false;makeBtn.disabled=true;cancelBtn.hidden=false;bar.hidden=false;
-  setRun(0,p.segs.length);
-  try{
-    for(var i=0;i<p.segs.length;i++){
-      if(cancelled)break;
-      curHook=($('useAiHook').checked&&p.meta&&p.meta[i]&&p.meta[i].hook)||'';
-      curThumb=(p.meta&&p.meta[i]&&p.meta[i].thumb)||'';lastThumbs=null;setRun(i+1,p.segs.length);
-      var blob=await record(p.segs[i][0],p.segs[i][1],mime,i+1,p.segs.length);
-      if(blob)addClip(blob,p.segs[i][0],p.segs[i][1],p.meta&&p.meta[i],lastThumbs);
+  var ex=getExport(),list;
+  if(only){list=[only]}
+  else{
+    if(!aiSegs||!aiSegs.length){
+      if($('pickMode').value==='ai'){say('Pehle "Best clips dhoondein" dabayen.','bad');return}
+      var bp=plan();if(bp.err){say(bp.err,'bad');return}
+      aiSegs=buildEvenPlan(bp);renderAi();
     }
-    say(cancelled?'Rok diya gaya. Ab tak ke clips neeche hain.':'Sab clips tayyar hain! Neeche download karein.',cancelled?'':'ok');
+    list=aiSegs.filter(function(c){return c.ok!==false});
+    if(!list.length){say('Koi clip approve nahi hai. Neeche list mein kam az kam ek clip approve karein.','bad');return}
+  }
+  if(ex.max)list=list.map(function(c){return c.d>ex.max?Object.assign({},c,{d:ex.max}):c});
+  var dm=dimsFor(ex),fps=chooseFps(ex),mi=pickMimeFor(ex,dm.W,dm.H,fps);
+  if(mi===null||!HTMLCanvasElement.prototype.captureStream){say('Is browser mn recording support nahi. Laptop par Chrome use karein.','bad');return}
+  curEx=ex;curFps=fps;
+  busy=true;cancelled=false;makeBtn.disabled=true;cancelBtn.hidden=false;bar.hidden=false;
+  setRun(0,list.length);
+  var made=0;
+  try{
+    for(var i=0;i<list.length;i++){
+      if(cancelled)break;
+      var c=list[i];
+      curHook=($('useAiHook').checked&&c.hook)||'';
+      curThumb=c.thumb||'';curTitle=c.title||'';lastThumbs=null;lastVer=null;setRun(i+1,list.length);
+      var blob=await record(c.start,c.start+c.d,mi.mime,i+1,list.length);
+      if(blob){
+        addClip(blob,c.start,c.start+c.d,c,lastThumbs,false,lastLen,lastVer);made++;
+        if(saveDir&&$('autoSave').checked){await saveSeparate(all[all.length-1])}
+      }
+    }
+    var msg=cancelled?'Export rok diya gaya. Ab tak ke '+made+' clips neeche hain.':'Export mukammal: '+made+' clip(s) tayyar hain. Neeche download karein.';
+    if(!mi.mp4&&made)msg+=' Dhyan dein: is browser mein MP4/H.264 recording nahi mili, is liye WebM file bani.';
+    say(msg,(cancelled||(!mi.mp4&&made))?'':'ok');
   }catch(err){say('Masla aaya: '+((err&&err.message)||err),'bad')}
   try{localStorage.removeItem('cm_run')}catch(_){}
   busy=false;makeBtn.disabled=false;cancelBtn.hidden=true;bar.hidden=true;
-});
+}
 cancelBtn.onclick=function(){cancelled=true};
 
 async function record(s,e,mime,k,total){
@@ -1484,29 +1686,86 @@ async function record(s,e,mime,k,total){
   v.src=srcUrl;v.playsInline=true;v.preload='auto';
   await new Promise(function(res,rej){v.onloadedmetadata=res;v.onerror=function(){rej(new Error('Video load nahi hui'))}});
   if(e>v.duration)e=v.duration;
-  v.currentTime=s;
-  await new Promise(function(res){v.onseeked=res});
+  await seekTo(v,s);
 
-  var W=$('res').value==='1080'?1080:720,H=W===1080?1920:1280;
-  var mode=$('mode').value,hook=($('hook').value||curHook).trim();
+  var EX=curEx,aspKey=EX.ar.replace(':','x'),dm=dimsFor(EX),W=dm.W,H=dm.H,FPS=curFps;
+  var mode=(EX.fit==='auto'?'fill':EX.fit),hook=($('hook').value||curHook).trim();
   var cv=document.createElement('canvas');cv.width=W;cv.height=H;
   var ctx=cv.getContext('2d');
   var vw=v.videoWidth,vh=v.videoHeight;
+  var focusX=0.5,panelCv=null,wfShown=1,layoutTxt='';
+  if(mode==='fill'){
+    var ta0=W/H,va0=vw/vh;
+    if(va0>ta0+0.01){
+      var wf=ta0/va0,colSum=null;wfShown=wf;
+      if(EX.crop==='left')focusX=wf/2;
+      else if(EX.crop==='right')focusX=1-wf/2;
+      if(EX.crop==='auto'||EX.fit==='auto'){
+        try{
+          colSum=new Array(96).fill(0);
+          for(var qi=0;qi<5;qi++){
+            var fr0=await analyzeFrame(v,s+(e-s)*(0.1+0.8*qi/4));
+            for(var cj=0;cj<96;cj++)colSum[cj]+=fr0.col[cj];
+          }
+          if(EX.crop==='auto')focusX=focusFromCols(colSum,wf);
+        }catch(_){colSum=null}
+        await seekTo(v,s);
+      }
+      if(EX.fit==='auto'){
+        var tot=0,inWin=0;
+        if(colSum){
+          var c0=Math.round((focusX-wf/2)*96),c1=Math.round((focusX+wf/2)*96);
+          for(var ck=0;ck<96;ck++){tot+=colSum[ck];if(ck>=c0&&ck<c1)inWin+=colSum[ck]}
+        }
+        if(!(tot>0)||inWin/tot<0.9)mode='fit';
+      }
+    }
+  }
+  layoutTxt=(mode==='fit')?'Layout: poori frame':'Layout: screen bhari ('+Math.round(wfShown*100)+'% chaurai rakhi)';
+  if(mode==='fit'){
+    var fz=Math.min(W/vw,H/vh),dh0=vh*fz,bt=(H-dh0)/2;
+    panelCv=document.createElement('canvas');panelCv.width=W;panelCv.height=H;
+    var px=panelCv.getContext('2d'),pg=px.createLinearGradient(0,0,0,H);
+    pg.addColorStop(0,'#14102a');pg.addColorStop(0.5,'#0a0a0f');pg.addColorStop(1,'#14102a');
+    px.fillStyle=pg;px.fillRect(0,0,W,H);
+    if(bt>=H*0.12){
+      var ttl=(curTitle||'').slice(0,90),fam='"Arial Black","Impact",system-ui,sans-serif';
+      if(ttl){
+        var fs0=Math.round(Math.min(W*0.056,bt*0.16)),maxW0=W*0.86,words0=ttl.split(/\s+/),lines0=[],cur0='';
+        px.font='900 '+fs0+'px '+fam;
+        words0.forEach(function(wd){var t0=cur0?cur0+' '+wd:wd;if(px.measureText(t0).width>maxW0&&cur0){lines0.push(cur0);cur0=wd}else cur0=t0});
+        if(cur0)lines0.push(cur0);
+        lines0=lines0.slice(0,3);
+        var lh0=fs0*1.25,y00=bt-H*0.03-lines0.length*lh0;
+        px.fillStyle='#ffffff';px.textAlign='center';px.textBaseline='top';
+        lines0.forEach(function(l,i){px.fillText(l,W/2,y00+i*lh0)});
+      }
+      var hnd=$('myHandle').value.trim();
+      if(hnd){
+        if(hnd.charAt(0)!=='@')hnd='@'+hnd;
+        var f2=Math.round(Math.min(W*0.045,bt*0.12));
+        px.font='800 '+f2+'px '+fam;px.fillStyle='#ff8cc8';px.textAlign='center';px.textBaseline='top';
+        px.fillText('Follow '+hnd+' for more',W/2,bt+dh0+H*0.03);
+      }
+    }
+  }
 
   var AC=window.AudioContext||window.webkitAudioContext;
   var ac=new AC(),dest=ac.createMediaStreamDestination();
   ac.createMediaElementSource(v).connect(dest);
   if(ac.state==='suspended')await ac.resume();
 
-  var stream=cv.captureStream(30);
+  var manual=('requestVideoFrameCallback' in HTMLVideoElement.prototype)&&typeof CanvasCaptureMediaStreamTrack!=='undefined'&&typeof CanvasCaptureMediaStreamTrack.prototype.requestFrame==='function';
+  var stream=cv.captureStream(manual?0:FPS),vtrack=stream.getVideoTracks()[0];
   dest.stream.getAudioTracks().forEach(function(t){stream.addTrack(t)});
-  var opts={videoBitsPerSecond:W===1080?10000000:6000000,audioBitsPerSecond:192000};if(mime)opts.mimeType=mime;
+  var hasAudio=stream.getAudioTracks().length>0;
+  var opts={videoBitsPerSecond:EX.mbps*1000000,audioBitsPerSecond:EX.abps};if(mime)opts.mimeType=mime;
   var rec=new MediaRecorder(stream,opts),chunks=[];
   rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data)};
   var stopped=new Promise(function(res){rec.onstop=res});
 
   function drawHook(){
-    var size=Math.round(W*0.06);ctx.font='800 '+size+'px "Inter",system-ui,sans-serif';
+    var size=Math.round(Math.min(W,H)*0.06);ctx.font='800 '+size+'px "Inter",system-ui,sans-serif';
     var words=hook.split(/\s+/),lines=[],cur='',max=W*0.82;
     words.forEach(function(w){var t=cur?cur+' '+w:w;if(ctx.measureText(t).width>max&&cur){lines.push(cur);cur=w}else cur=t});
     if(cur)lines.push(cur);
@@ -1515,8 +1774,97 @@ async function record(s,e,mime,k,total){
     ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';
     lines.forEach(function(l,i){ctx.fillText(l,W/2,top+size*0.5+lh*i+lh/2)});
   }
-  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='medium';
-  var bgc=document.createElement('canvas');bgc.width=90;bgc.height=160;var bgx=bgc.getContext('2d');
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality=(v.videoWidth<=1920?'high':'medium');
+  
+  var barTop=0;
+  function drawLogo(){
+    var sm=$('logoSpin').value,tt=v.currentTime-s,ang=0;
+    if(sm==='spin')ang=(tt%5)/5*Math.PI*2;
+    else if(sm==='pause'){var ph=(tt%6)/6;if(ph>=0.66){var q=(ph-0.66)/0.34;ang=(q<0.5?2*q*q:1-Math.pow(-2*q+2,2)/2)*Math.PI*2}}
+    var fr=parseFloat($('logoSize').value||'0.1')*Math.min(W,H)/W,Dp=Math.round(W*fr);
+    drawLogoOn(ctx,W,H,fr,ang,(barTop>=Dp+8&&barTop<Dp*2.5)?barTop/2:null);
+  }
+  function draw(){
+    if(mode==='fit'){
+      if(panelCv)ctx.drawImage(panelCv,0,0);else{ctx.fillStyle='#0a0a0f';ctx.fillRect(0,0,W,H)}
+      var f=Math.min(W/vw,H/vh),dw=vw*f,dh=vh*f;
+      barTop=(H-dh)/2;
+      ctx.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
+    }else{
+      var ta=W/H,va=vw/vh,sw,sh;
+      if(va>ta){sh=vh;sw=vh*ta}else{sw=vw;sh=vw/ta}
+      var sx=Math.min(Math.max(focusX*vw-sw/2,0),Math.max(0,vw-sw));
+      ctx.drawImage(v,sx,(vh-sh)/2,sw,sh,0,0,W,H);
+    }
+    if(hook&&v.currentTime-s<3)drawHook();
+    drawLogo();
+  }
+
+  async function makeThumbs(){
+    var bf=await bestFrame(v,s,e);
+    var th=await renderThumbs(v,bf.t,bf.col,curThumb,W,H);
+    th.r=aspKey;th.t=bf.t;th.text=curThumb;th.col=bf.col;th.W=W;th.H=H;
+    return th;
+  }
+  rec.start(500);
+  draw();if(manual)vtrack.requestFrame();
+  await v.play();
+  var paused=false,visFn=function(){
+    if(document.hidden){
+      if(!paused){paused=true;try{v.pause()}catch(_){}try{if(rec.state==='recording')rec.pause()}catch(_){}say('Tab chhup gaya, recording ruk gayi. Wapas is tab par aayen.','bad')}
+    }else if(paused){
+      paused=false;try{if(rec.state==='paused')rec.resume()}catch(_){}
+      v.play().catch(function(){});say('Clip '+k+'/'+total+' record ho raha hai...');
+    }
+  };
+  document.addEventListener('visibilitychange',visFn);
+  say('Clip '+k+'/'+total+' record ho raha hai... (tab badlen ge to recording ruk jayegi)');
+  var drawn=0;
+  await new Promise(function(res){
+    var done=false,iv=null,lastT=0,lastSay=0,lastMT=-1,minGap=1/FPS-0.004;
+    function finish(){if(done)return;done=true;clearInterval(iv);res()}
+    iv=setInterval(function(){if(cancelled||(!paused&&(v.currentTime>=e-0.03||v.ended)))finish()},200);
+    function onFrame(now,meta){
+      if(done)return;
+      if(!paused){
+        var mt=meta.mediaTime;
+        if(lastMT<0||mt<lastMT||mt-lastMT>=minGap){lastMT=mt;draw();vtrack.requestFrame();drawn++}
+      }
+      v.requestVideoFrameCallback(onFrame);
+    }
+    if(manual)v.requestVideoFrameCallback(onFrame);
+    function tick(){
+      if(done)return;
+      var now=performance.now();
+      if(!manual&&!paused&&now-lastT>=(1000/FPS-3)){lastT=now;draw();drawn++}
+      bar.value=Math.min(1,Math.max(0,(k-1+(v.currentTime-s)/(e-s))/total));
+      if(!paused&&now-lastSay>600){lastSay=now;say('Clip '+k+'/'+total+': '+Math.min(100,Math.max(0,(v.currentTime-s)/(e-s)*100)).toFixed(0)+'% ('+Math.max(0,Math.round(e-v.currentTime))+' second baqi)')}
+      if(cancelled||(!paused&&(v.currentTime>=e-0.03||v.ended))){finish();return}
+      requestAnimationFrame(tick);
+    }
+    tick();
+  });
+  document.removeEventListener('visibilitychange',visFn);
+  v.pause();try{if(rec.state==='paused')rec.resume()}catch(_){}rec.stop();await stopped;
+  lastLen=Math.max(0,v.currentTime-s);
+  lastFps=drawn/Math.max(0.5,lastLen);
+  stream.getTracks().forEach(function(t){t.stop()});
+  try{ac.close()}catch(_){}
+  if(cancelled&&k>0&&(v.currentTime-s)<(e-s)*0.9){freeVid(v);return null}
+  var blob=new Blob(chunks,{type:(rec.mimeType||mime||'video/webm').split(';')[0]});
+  if(!blob.size)throw new Error('Clip khali bana. Tab samne rakh kar dobara try karein.');
+  try{lastVer=await verifyClip(blob,e-s,W,H,hasAudio)}catch(_){lastVer=null}
+  if(lastVer){
+    var expF=srcFps?Math.min(FPS,srcFps):FPS;
+    if(srcFps&&lastFps<expF*0.85){lastVer.ok=false;lastVer.txt+=' | ⚠ Video choppy ho sakti hai: sirf '+lastFps.toFixed(0)+' FPS mile (computer par bojh zyada). 30 FPS, 720p ya kam bitrate par dobara banayen.'}
+    else lastVer.txt+=' | '+lastFps.toFixed(0)+' FPS';
+    lastVer.txt+=' | '+layoutTxt;
+  }
+  try{lastThumbs=await makeThumbs()}catch(_){lastThumbs=null}
+  freeVid(v);
+  return blob;
+}
+
   function sharpen(c,amt){
     var D=c.width,x=c.getContext('2d'),img=x.getImageData(0,0,D,D),src=img.data,out=new Uint8ClampedArray(src),r4=D*4;
     for(var y=1;y<D-1;y++)for(var xx=1;xx<D-1;xx++){
@@ -1587,114 +1935,150 @@ async function record(s,e,mime,k,total){
     triPath(x,D/2,D/2,Rt-lw/2,cr);x.stroke();
     return c;
   }
-  function drawLogoOn(c2,Wt,Ht,frac,ang){
+  function drawLogoOn(c2,Wt,Ht,frac,ang,cyOv){
     if(!$('logoOn').checked||!logoImg.complete||!logoImg.naturalWidth)return;
     var D=Math.round(Wt*frac),tk=$('logoT').value;
     if(!logoMap[D]||logoMap[D].k!==logoImg||logoMap[D].t!==tk)logoMap[D]={k:logoImg,t:tk,c:buildLogo(D)};
-    var cx=Math.round(Wt-D/2-Wt*0.03),cy=Math.round(Ht*0.035+D/2);
+    var cx=Math.round(Wt-D/2-Wt*0.03),cy=(cyOv!=null)?Math.round(cyOv):Math.round(Ht*0.035+D/2);
     c2.save();c2.translate(cx,cy);if(ang)c2.rotate(ang);c2.drawImage(logoMap[D].c,-D/2,-D/2);c2.restore();
   }
-  function drawLogo(){
-    var sm=$('logoSpin').value,tt=v.currentTime-s,ang=0;
-    if(sm==='spin')ang=(tt%5)/5*Math.PI*2;
-    else if(sm==='pause'){var ph=(tt%6)/6;if(ph>=0.66){var q=(ph-0.66)/0.34;ang=(q<0.5?2*q*q:1-Math.pow(-2*q+2,2)/2)*Math.PI*2}}
-    drawLogoOn(ctx,W,H,parseFloat($('logoSize').value||'0.22'),ang);
-  }
-  function draw(){
-    if(mode==='blur'){
-      var sc=Math.max(90/vw,160/vh);
-      bgx.drawImage(v,(90-vw*sc)/2,(160-vh*sc)/2,vw*sc,vh*sc);
-      ctx.drawImage(bgc,0,0,W,H);
-      ctx.fillStyle='rgba(0,0,0,.3)';ctx.fillRect(0,0,W,H);
-      var f=Math.min(W/vw,H/vh),dw=vw*f,dh=vh*f;
-      ctx.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
-    }else{
-      var sw=Math.min(vw,vh*9/16),sh=sw*16/9;
-      ctx.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,W,H);
-    }
-    if(hook&&v.currentTime-s<3)drawHook();
-    drawLogo();
-  }
 
-  async function makeThumbs(){
-    var times=[0.2,0.35,0.5,0.65,0.8].map(function(f){return s+(e-s)*f});
-    var tc=document.createElement('canvas');tc.width=96;tc.height=54;
-    var tx=tc.getContext('2d',{willReadFrequently:true}),best=times[2],bs=-1;
-    for(var i=0;i<times.length;i++){
-      await seekTo(v,times[i]);tx.drawImage(v,0,0,96,54);
-      var dd=tx.getImageData(0,0,96,54).data,edge=0,sum=0,sq=0,n=96*54;
-      for(var y=0;y<54;y++)for(var x2=0;x2<95;x2++){
-        var a=(y*96+x2)*4,l1=dd[a]*0.3+dd[a+1]*0.59+dd[a+2]*0.11,l2=dd[a+4]*0.3+dd[a+5]*0.59+dd[a+6]*0.11;
-        edge+=Math.abs(l1-l2);sum+=l1;sq+=l1*l1;
-      }
-      var mean=sum/n,sc2=edge/n+Math.sqrt(Math.max(0,sq/n-mean*mean))*0.5;
-      if(mean<25)sc2*=0.4;
-      if(sc2>bs){bs=sc2;best=times[i]}
-    }
-    await seekTo(v,best);
-    var hb=hook;hook='';draw();hook=hb;
-    thumbText(ctx,W,H,curThumb,false);
-    drawLogoOn(ctx,W,H,parseFloat($('logoSize').value||'0.22'),0);
-    var pb=await new Promise(function(r){cv.toBlob(r,'image/jpeg',0.92)});
-    var lw=1280,lh=720,lc=document.createElement('canvas');lc.width=lw;lc.height=lh;
-    var l2c=lc.getContext('2d');l2c.imageSmoothingEnabled=true;l2c.imageSmoothingQuality='high';
-    var k2=Math.max(lw/vw,lh/vh);l2c.drawImage(v,(lw-vw*k2)/2,(lh-vh*k2)/2,vw*k2,vh*k2);
-    thumbText(l2c,lw,lh,curThumb,true);
-    drawLogoOn(l2c,lw,lh,0.17,0);
-    var lb=await new Promise(function(r){lc.toBlob(r,'image/jpeg',0.92)});
-    return {p:pb,l:lb};
+var tfC=null,tfX=null;
+async function analyzeFrame(v,t){
+  if(!tfC){tfC=document.createElement('canvas');tfC.width=96;tfC.height=54;tfX=tfC.getContext('2d',{willReadFrequently:true})}
+  await seekTo(v,t);tfX.drawImage(v,0,0,96,54);
+  var d=tfX.getImageData(0,0,96,54).data,col=new Array(96).fill(0),edge=0,sum=0,sq=0,sat=0,n=96*54;
+  for(var y=0;y<54;y++)for(var x=0;x<96;x++){
+    var a=(y*96+x)*4,r=d[a],g=d[a+1],b=d[a+2],l1=r*0.3+g*0.59+b*0.11;
+    sum+=l1;sq+=l1*l1;sat+=Math.max(r,g,b)-Math.min(r,g,b);
+    if(x<95){var l2=d[a+4]*0.3+d[a+5]*0.59+d[a+6]*0.11,e1=Math.abs(l1-l2);edge+=e1;col[x]+=e1}
   }
-  rec.start(500);
-  await v.play();
-  say('Clip '+k+'/'+total+' record ho raha hai... tab band na karein.');
-  await new Promise(function(res){
-    var lastT=0;
-    function tick(){
-      var now=performance.now();
-      if(now-lastT>=30){lastT=now;draw()}
-      bar.value=Math.min(1,Math.max(0,(k-1+(v.currentTime-s)/(e-s))/total));
-      if(cancelled||v.currentTime>=e||v.ended){res();return}
-      requestAnimationFrame(tick);
-    }
-    tick();
-  });
-  v.pause();rec.stop();await stopped;
-  stream.getTracks().forEach(function(t){t.stop()});
-  try{ac.close()}catch(_){}
-  if(cancelled&&k>0&&(v.currentTime-s)<(e-s)*0.9){freeVid(v);return null}
-  var blob=new Blob(chunks,{type:(rec.mimeType||mime||'video/webm').split(';')[0]});
-  if(!blob.size)throw new Error('Clip khali bana. Tab samne rakh kar dobara try karein.');
-  try{lastThumbs=await makeThumbs()}catch(_){lastThumbs=null}
-  freeVid(v);
-  return blob;
+  var mean=sum/n,std=Math.sqrt(Math.max(0,sq/n-mean*mean)),score=edge/n+std*0.6+sat/n*0.4;
+  if(mean<28)score*=0.35;
+  if(mean>235)score*=0.6;
+  return {score:score,col:col,mean:mean};
 }
-
-function addClip(blob,s,e,meta,th,restored){
+async function bestFrame(v,s,e){
+  var d=e-s,best=null,N=9;
+  for(var i=0;i<N;i++){
+    var t=s+d*(0.1+0.8*i/(N-1)),fr=await analyzeFrame(v,t);
+    if(!best||fr.score>best.score){best=fr;best.t=t}
+  }
+  return best;
+}
+function drawCover(c2,v,Wt,Ht,col){
+  var vw=v.videoWidth,vh=v.videoHeight,k=Math.max(Wt/vw,Ht/vh),sw=Wt/k,sh=Ht/k,focus=0.5;
+  if(col&&sw<vw-1){
+    var nCol=Math.max(1,Math.round(sw/vw*96)),pre=[0],best=-1,bi=0,i;
+    for(i=0;i<96;i++)pre.push(pre[i]+col[i]);
+    for(i=0;i+nCol<=96;i++){
+      var en=pre[i+nCol]-pre[i],c=(i+nCol/2)/96,w=en*(1-0.35*Math.abs(c-0.5)*2);
+      if(w>best){best=w;bi=i}
+    }
+    focus=(bi+nCol/2)/96;
+  }
+  var sx=Math.min(Math.max(focus*vw-sw/2,0),Math.max(0,vw-sw)),sy=Math.max(0,(vh-sh)/2);
+  c2.imageSmoothingEnabled=true;c2.imageSmoothingQuality='high';
+  c2.drawImage(v,sx,sy,sw,sh,0,0,Wt,Ht);
+}
+async function renderThumbs(v,t,col,text,W,H){
+  await seekTo(v,t);
+  var c1=document.createElement('canvas');c1.width=W;c1.height=H;var x1=c1.getContext('2d');
+  drawCover(x1,v,W,H,col);
+  thumbText(x1,W,H,text,W>H);
+  drawLogoOn(x1,W,H,parseFloat($('logoSize').value||'0.1')*Math.min(W,H)/W,0,null);
+  var pb=await new Promise(function(r){c1.toBlob(r,'image/jpeg',0.92)});
+  var lw=1280,lh=720,c2=document.createElement('canvas');c2.width=lw;c2.height=lh;var x2=c2.getContext('2d');
+  drawCover(x2,v,lw,lh,col);
+  thumbText(x2,lw,lh,text,true);
+  drawLogoOn(x2,lw,lh,0.11,0,null);
+  var lb=await new Promise(function(r){c2.toBlob(r,'image/jpeg',0.92)});
+  return {p:pb,l:lb};
+}
+function focusFromCols(col,wf){
+  var nCol=Math.max(1,Math.round(wf*96)),pre=[0],best=-1,bi=0,i;
+  for(i=0;i<96;i++)pre.push(pre[i]+col[i]);
+  for(i=0;i+nCol<=96;i++){
+    var en=pre[i+nCol]-pre[i],c=(i+nCol/2)/96,w=en*(1-0.35*Math.abs(c-0.5)*2);
+    if(w>best){best=w;bi=i}
+  }
+  return (bi+nCol/2)/96;
+}
+async function regenThumb(item,t,text){
+  var v=await loadVid();
+  try{
+    var fr=await analyzeFrame(v,t),th0=item.rec.th;
+    var nt=await renderThumbs(v,t,fr.col,text,th0.W,th0.H);
+    th0.p=nt.p;th0.l=nt.l;th0.t=t;th0.text=text;th0.col=fr.col;
+    item.th[0].blob=nt.p;item.th[1].blob=nt.l;
+  }finally{freeVid(v)}
+  dbPut(item.rec);
+}
+function makeStats(r){
+  var gA=null,gM=0,i;
+  if(r.aud&&r.aud.length){var sa=0;for(i=0;i<r.aud.length;i++)sa+=r.aud[i];gA=sa/r.aud.length}
+  var sm=0;r.pts.forEach(function(p){sm+=p.m});gM=r.pts.length?sm/r.pts.length:0;
+  return function(start,d){
+    var hiA=false,hiM=false;
+    if(gA&&r.aud){var sum=0,c=0;for(var j=Math.floor(start);j<Math.min(r.aud.length,Math.ceil(start+d));j++){sum+=r.aud[j];c++}hiA=c>0&&(sum/c)>gA*1.25}
+    var ms=0,mc=0;r.pts.forEach(function(p){if(p.t>=start&&p.t<start+d){ms+=p.m;mc++}});
+    hiM=mc>0&&gM>0&&(ms/mc)>gM*1.25;
+    return {hiA:hiA,hiM:hiM};
+  };
+}
+function thumbLabel(st,i){
+  var pool=(st.hiA&&st.hiM)?['INSANE MOMENT','CRAZY ACTION','NON-STOP ACTION']:st.hiA?['LISTEN TO THIS','LOUD MOMENT','WAIT FOR IT']:st.hiM?['WATCH THIS','ACTION PACKED','SO SMOOTH']:['MUST WATCH','DID YOU SEE THAT?','THIS IS WILD'];
+  return pool[i%pool.length];
+}
+function addClip(blob,s,e,meta,th,restored,len,ver,rid){
   if(all.length===0)clipsEl.innerHTML='';
   var ext=blob.type.indexOf('mp4')>-1?'mp4':'webm';
   var url=URL.createObjectURL(blob); // jaan boojh kar revoke nahi karte
   var name='clip-'+(all.length+1)+'.'+ext;
   var base=name.replace(/\.\w+$/,'');
-  all.push({name:name,blob:blob,cap:meta?captionFor(meta):'',title:meta&&meta.title?meta.title:'',th:th?[{name:base+'-thumb-9x16.jpg',blob:th.p},{name:base+'-thumb-16x9.jpg',blob:th.l}]:[]});
+  all.push({name:name,blob:blob,cap:meta?captionFor(meta):'',title:meta&&meta.title?meta.title:'',th:th?[{name:base+'-thumb-'+(th.r||'9x16')+'.jpg',blob:th.p},{name:base+'-thumb-youtube-16x9.jpg',blob:th.l}]:[]});
   var d=document.createElement('div');d.className='clip';
   var vid=document.createElement('video');vid.preload='metadata';vid.src=url;vid.controls=true;vid.playsInline=true;if(th&&th.p)vid.poster=URL.createObjectURL(th.p);
   var sm=document.createElement('small');
-  sm.textContent=name+': '+s.toFixed(0)+'s se '+e.toFixed(0)+'s ('+(blob.size/1048576).toFixed(1)+' MB)';
+  sm.textContent=name+': '+s.toFixed(0)+'s se '+e.toFixed(0)+'s'+(len?', lambai '+len.toFixed(0)+'s':'')+' ('+(blob.size/1048576).toFixed(1)+' MB)';
   var item=all[all.length-1];
+  item.rec={id:rid||(Date.now()+Math.random()),blob:blob,s:s,e:e,meta:meta||null,th:th||null,len:len||0,ver:ver||null};
   var a=document.createElement('button');a.type='button';a.className='main';a.textContent='Download sab kuch (video + title + thumbnail + caption)';
   a.onclick=function(){saveBundle(item)};
   var a2=document.createElement('button');a2.type='button';a2.textContent='Video + title + thumbnail alag files';a2.onclick=function(){saveSeparate(item)};
-  var a3=document.createElement('button');a3.type='button';a3.textContent='Sirf video';a3.onclick=function(){saveFile(name,blob)};
+  var a3=document.createElement('button');a3.type='button';a3.textContent='Sirf video';a3.onclick=function(){saveFile(name,blob,{count:1})};
   var wrap=document.createElement('div');wrap.style.cssText='position:relative';wrap.appendChild(vid);
   if(th&&th.p){var ov=document.createElement('img');ov.src=URL.createObjectURL(th.p);ov.alt='';ov.style.cssText='position:absolute;top:8px;left:8px;width:32%;border-radius:8px;border:2px solid #fff;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4)';wrap.appendChild(ov)}
   d.appendChild(wrap);
   if(th&&th.p&&th.l){
     var row=document.createElement('div');row.style.cssText='display:flex;gap:6px;align-items:flex-end;margin:6px 0';
-    var im=document.createElement('img');im.src=URL.createObjectURL(th.p);im.alt='Thumbnail 9:16';im.style.cssText='width:36%;border-radius:8px;display:block';
+    var im=document.createElement('img');im.src=URL.createObjectURL(th.p);im.alt='Thumbnail '+(th.r||'9x16').replace('x',':');im.style.cssText='width:36%;border-radius:8px;display:block';
     var im2=document.createElement('img');im2.src=URL.createObjectURL(th.l);im2.alt='Thumbnail 16:9';im2.style.cssText='width:62%;border-radius:8px;display:block';
     row.appendChild(im);row.appendChild(im2);d.appendChild(row);
+    if(!restored&&th.W&&srcUrl){
+      var mySrc=srcUrl,ed=document.createElement('details');ed.style.cssText='margin:4px 0 8px';
+      var smy=document.createElement('summary');smy.textContent='Thumbnail badlen (frame aur text)';smy.style.cssText='cursor:pointer;font-weight:600;font-size:.82rem';ed.appendChild(smy);
+      var rg=document.createElement('input');rg.type='range';rg.min=s;rg.max=e;rg.step=0.1;rg.value=th.t;rg.style.cssText='width:100%;margin:8px 0';rg.setAttribute('aria-label','Thumbnail ka frame');
+      var tt2=document.createElement('input');tt2.type='text';tt2.value=th.text||'';tt2.maxLength=40;tt2.placeholder='Thumbnail text ("/" se 2 line)';tt2.style.cssText='width:100%;margin-bottom:6px';
+      var gb=document.createElement('button');gb.type='button';gb.textContent='Is frame se thumbnail banayen';
+      var gs=document.createElement('div');gs.className='sub';gs.style.cssText='font-size:.75rem;margin:4px 0 0';
+      rg.oninput=function(){try{vid.currentTime=Math.max(0,Math.min(+rg.value-s,(len||e-s)))}catch(_){}gs.textContent='Frame: clip ke '+(+rg.value-s).toFixed(1)+' second par'};
+      gb.onclick=async function(){
+        if(busy){gs.textContent='Recording chal rahi hai, khatam hone par badlen.';return}
+        if(mySrc!==srcUrl){gs.textContent='Is clip ki source video ab load nahi hai. Wahi video dobara chunen.';return}
+        gb.disabled=true;gs.textContent='Thumbnail ban raha hai...';
+        try{
+          await regenThumb(item,+rg.value,tt2.value);
+          im.src=URL.createObjectURL(item.th[0].blob);im2.src=URL.createObjectURL(item.th[1].blob);ov.src=im.src;vid.poster=im.src;
+          gs.textContent='Thumbnail badal gaya.';
+        }catch(err){gs.textContent='Nahi ban saka: '+((err&&err.message)||err)}
+        gb.disabled=false;
+      };
+      ed.appendChild(rg);ed.appendChild(tt2);ed.appendChild(gb);ed.appendChild(gs);d.appendChild(ed);
+    }
   }
   d.appendChild(sm);
+  if(ver){var vl=document.createElement('div');vl.style.cssText='font-size:.78rem;margin:2px 0 6px;color:'+(ver.ok?'var(--ok)':'var(--bad)');vl.textContent=ver.txt;d.appendChild(vl)}
   if(meta&&meta.title){
     var tt=document.createElement('div');tt.style.cssText='font-weight:800;margin:6px 0';tt.textContent=meta.title;
     var tb=document.createElement('button');tb.type='button';tb.textContent='Title copy karein';
@@ -1713,7 +2097,7 @@ function addClip(blob,s,e,meta,th,restored){
   clipsEl.appendChild(d);
   if(all.length>1&&window.JSZip)zipBtn.hidden=false;
   $('clearAll').hidden=false;
-  if(!restored)dbPut({id:Date.now()+Math.random(),blob:blob,s:s,e:e,meta:meta||null,th:th||null});
+  if(!restored)dbPut(item.rec);
 }
 
 zipBtn.onclick=async function(){
@@ -1721,7 +2105,7 @@ zipBtn.onclick=async function(){
   try{
     var z=new JSZip();all.forEach(function(c){z.file(c.name,c.blob);if(c.cap)z.file(c.name.replace(/\.\w+$/,'.txt'),c.cap);if(c.title)z.file(c.name.replace(/\.\w+$/,'')+'-title.txt',c.title);(c.th||[]).forEach(function(t){z.file(t.name,t.blob)})});
     var out=await z.generateAsync({type:'blob',compression:'STORE'});
-    await saveFile('clips.zip',out);
+    await saveFile('clips.zip',out,{count:all.length});
   }catch(err){say('ZIP nahi bani: '+((err&&err.message)||err),'bad')}
   zipBtn.disabled=false;zipBtn.textContent='Sab clips ZIP mn download karein';
 };
@@ -1745,7 +2129,7 @@ function getDl(){
 }
 window.updateDlUI=function updateDlUI(count,limit){
   var remaining=Math.max(0,limit-count);
-  var pct=Math.round((count/limit)*100);
+  var pct=limit>0?Math.round((count/limit)*100):100;
   var dlEl=document.getElementById('userDownloads');
   if(dlEl){dlEl.textContent=remaining+'/'+limit+' downloads baqi';dlEl.style.display='';dlEl.style.color=remaining<=3?'var(--bad)':remaining<=10?'var(--warn, #d97706)':'var(--ok)'}
   var banner=document.getElementById('dlQuotaBanner');
@@ -1763,26 +2147,44 @@ window.updateDlUI=function updateDlUI(count,limit){
     barEl.style.background=pct>=100?'var(--bad)':pct>=80?'var(--warn, #d97706)':'linear-gradient(90deg, var(--g1), var(--g2))';
   }
 }
-async function checkDownloadLimit(){
-  try{
-    var sess=JSON.parse(localStorage.getItem('cm_session'));
-    if(!sess||!sess.username)return true;
-    var res=await _sb.rpc('check_download',{p_username:sess.username});
-    if(res.data&&res.data.allowed===false){
+async function checkDownloadLimit(n){
+  n=n||1;
+  var sess=null;
+  try{sess=JSON.parse(localStorage.getItem('cm_session'))}catch(e){}
+  if(!sess||!sess.username)return true;
+  if(sess.download_limit!=null&&sess.download_limit-(sess.download_count||0)<n){
+    say('Aap ke paas sirf '+Math.max(0,sess.download_limit-(sess.download_count||0))+' downloads baqi hain, jabke ye '+n+' ka kaam hai.','bad');
+    return false;
+  }
+  for(var i=0;i<n;i++){
+    var res;
+    try{res=await _sb.rpc('check_download',{p_username:sess.username})}catch(e){res={error:e}}
+    if(!res||res.error||!res.data){say('Download ki ginti server par nahi ho saki. Internet check karke dobara koshish karein.','bad');return false}
+    if(res.data.allowed===false){
       say(res.data.error||'Download limit poori ho gayi hai.','bad');
-      if(res.data.limit!=null) updateDlUI(res.data.count||res.data.limit,res.data.limit);
+      if(res.data.limit!=null)updateDlUI(res.data.count||res.data.limit,res.data.limit);
       return false;
     }
-    if(res.data&&res.data.limit!=null){
+    if(res.data.limit!=null){
       updateDlUI(res.data.count,res.data.limit);
       sess.download_count=res.data.count;
-      localStorage.setItem('cm_session',JSON.stringify(sess));
+      try{localStorage.setItem('cm_session',JSON.stringify(sess))}catch(e){}
     }
-    return true;
-  }catch(e){return true}
+  }
+  return true;
 }
-async function saveFile(name,blob){
-  if(!await checkDownloadLimit())return false;
+async function saveFile(name,blob,opt){
+  if(opt&&opt.count){if(!await checkDownloadLimit(opt.count))return false}
+  if(saveDir){
+    try{
+      var fh=await saveDir.getFileHandle(name,{create:true}),wr=await fh.createWritable();
+      await wr.write(blob);await wr.close();
+      say(name+' folder "'+saveDir.name+'" mein save ho gayi.','ok');return true;
+    }catch(e){
+      say('Folder mein save nahi hua ('+((e&&e.message)||e)+'), normal download chal raha hai.','bad');
+      saveDir=null;$('dirName').textContent='';$('autoSave').disabled=true;
+    }
+  }
   var dl=await getDl();
   if(dl){
     try{await dl.save({filename:name,data:blob});say(name+' save ho gayi.','ok');return true}
@@ -1800,7 +2202,7 @@ async function saveFile(name,blob){
   return true;
 }
 async function saveSeparate(item){
-  if(!await saveFile(item.name,item.blob))return;
+  if(!await saveFile(item.name,item.blob,{count:1}))return;
   var th=item.th||[];
   for(var i=0;i<th.length;i++){if(!await saveFile(th[i].name,th[i].blob))return}
   if(item.title){if(!await saveFile(item.name.replace(/\.\w+$/,'')+'-title.txt',new Blob([item.title],{type:'text/plain'})))return}
@@ -1815,7 +2217,7 @@ async function saveBundle(item){
     if(item.title)z.file(base+'-title.txt',item.title);
     (item.th||[]).forEach(function(t){z.file(t.name,t.blob)});
     var out=await z.generateAsync({type:'blob',compression:'STORE'});
-    return saveFile(base+'.zip',out);
+    return saveFile(base+'.zip',out,{count:1});
   }catch(err){say('ZIP nahi bani: '+((err&&err.message)||err),'bad')}
 }
 function thumbText(c2,Wt,Ht,text,land){
@@ -1859,7 +2261,7 @@ function dbOpen(){return new Promise(function(res,rej){try{var r=indexedDB.open(
 async function dbPut(o){try{var db=await dbOpen();await new Promise(function(res,rej){var t=db.transaction('clips','readwrite');t.objectStore('clips').put(o);t.oncomplete=res;t.onerror=function(){rej(t.error)}});db.close()}catch(_){}}
 async function dbAll(){try{var db=await dbOpen();return await new Promise(function(res,rej){var q=db.transaction('clips').objectStore('clips').getAll();q.onsuccess=function(){db.close();res(q.result||[])};q.onerror=function(){rej(q.error)}})}catch(_){return []}}
 async function dbClear(){try{var db=await dbOpen();await new Promise(function(res,rej){var t=db.transaction('clips','readwrite');t.objectStore('clips').clear();t.oncomplete=res;t.onerror=function(){rej(t.error)}});db.close()}catch(_){}}
-function setRun(k,total){try{localStorage.setItem('cm_run',JSON.stringify({k:k,total:total,res:$('res').value,mode:$('mode').value,w:prev.videoWidth,h:prev.videoHeight,mb:srcFile?Math.round(srcFile.size/1048576):0,dur:Math.round(duration)}))}catch(_){}}
+function setRun(k,total){try{localStorage.setItem('cm_run',JSON.stringify({k:k,total:total,res:$('exRes').value,mode:'fit',w:prev.videoWidth,h:prev.videoHeight,mb:srcFile?Math.round(srcFile.size/1048576):0,dur:Math.round(duration)}))}catch(_){}}
 function freeVid(v){try{v.pause();v.removeAttribute('src');v.load()}catch(_){}}
 function loadVid(){
   var v=document.createElement('video');v.src=srcUrl;v.muted=true;v.playsInline=true;v.preload='auto';
@@ -1975,14 +2377,28 @@ async function grabAt(times){
 }
 $('pickMode').onchange=function(){
   var ai=this.value==='ai';
-  $('analyze').parentNode.hidden=!ai;$('aiList').hidden=!ai;
+  $('analyze').textContent=ai?'Best clips dhoondein':'Plan banayen (barabar faasle)';
+  aiSegs=null;$('aiList').innerHTML='';updateEst();
 };
 function renderAi(){
   var box=$('aiList');box.innerHTML='';
   var nt=document.createElement('p');nt.className='sub';nt.style.marginTop='12px';nt.textContent='Ye sirf clips ka plan hai (likha hua). Asli video clips neeche “Video clips banayen” se ya khud ba khud banti hain, aur section 3 mn download hoti hain.';box.appendChild(nt);
+  var tools=document.createElement('div');tools.className='row';
+  var tA=document.createElement('button');tA.type='button';tA.textContent='Sab approve karein';
+  var tN=document.createElement('button');tN.type='button';tN.textContent='Sab hata dein';
+  tA.onclick=function(){aiSegs.forEach(function(c){c.ok=true});renderAi()};
+  tN.onclick=function(){aiSegs.forEach(function(c){c.ok=false});renderAi()};
+  tools.appendChild(tA);tools.appendChild(tN);box.appendChild(tools);
   aiSegs.forEach(function(c,i){
     var r=document.createElement('div');r.className='card';r.style.marginTop='12px';
     var h=document.createElement('strong');h.textContent='Clip '+(i+1)+(c.why?': '+c.why:'');r.appendChild(h);
+    var ctl=document.createElement('div');ctl.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0';
+    var lab=document.createElement('label');lab.style.cssText='display:flex;gap:6px;align-items:center;margin:0;font-weight:500;text-transform:none';
+    var ck=document.createElement('input');ck.type='checkbox';ck.style.width='auto';ck.checked=c.ok!==false;
+    ck.onchange=function(){c.ok=ck.checked;updateEst()};
+    lab.appendChild(ck);lab.appendChild(document.createTextNode('Approved (bulk export mein shamil)'));
+    var one=document.createElement('button');one.type='button';one.textContent='Sirf ye clip export karein';one.onclick=function(){runExport(c)};
+    ctl.appendChild(lab);ctl.appendChild(one);r.appendChild(ctl);
     function field(lab,type,val,fn){
       var l=document.createElement('label');l.textContent=lab;var inp=document.createElement('input');inp.type=type;inp.value=val;
       inp.oninput=function(){fn(inp.value)};l.appendChild(inp);r.appendChild(l);
@@ -1999,6 +2415,12 @@ $('analyze').onclick=async function(){
   if(busy||!srcUrl)return;
   var btn=this,base=plan();
   if(base.err){say(base.err,'bad');return}
+  if($('pickMode').value==='even'){
+    aiSegs=buildEvenPlan(base);renderAi();
+    say('Plan tayyar: '+aiSegs.length+' clips. Approve/badal kar "Approved clips export karein" dabayen.','ok');
+    if($('autoMake').checked)runExport(null);
+    return;
+  }
   btn.disabled=true;busy=true;aiSegs=null;$('aiList').innerHTML='';bar.hidden=false;bar.value=0;
   var samplePromise=getSample();
   try{
@@ -2007,9 +2429,11 @@ $('analyze').onclick=async function(){
     var r=await scoreVideo(off);
     var picks=pickBest(r,off,n,d);
     if(!picks.length)throw new Error('Koi clip nahi ban saka. Video ya shuru ka second check karein.');
+    var stats=makeStats(r);
     aiSegs=picks.map(function(p,i){
-      var m=templateMeta(i);
-      return {start:p.start,d:d,title:m.title,hook:m.hook,thumb:m.thumb,desc:m.desc,tags:m.tags,why:'Active hissa, score '+Math.round(p.score*100)+'%'};
+      var m=templateMeta(i),st=stats(p.start,d);
+      m.thumb=m.thumb.split(' / ')[0]+' / '+thumbLabel(st,i);
+      return {start:p.start,d:d,title:m.title,hook:m.hook,thumb:m.thumb,desc:m.desc,tags:m.tags,why:'Active hissa'+(st.hiA?', zor ki awaz':'')+(st.hiM?', tez harkat':'')+' (score '+Math.round(p.score*100)+'%)'};
     });
     renderAi();bar.hidden=true;
     var note='Aam titles lagaye gaye (is version mein Claude AI nahi hota). Titles aur hashtags list mein khud badal sakte hain.';
@@ -2055,14 +2479,16 @@ $('analyze').onclick=async function(){
   if(aiSegs&&aiSegs.length&&$('autoMake').checked)makeBtn.click();
 };
 $('clearAll').onclick=async function(){await dbClear();all=[];clipsEl.innerHTML='<span class="sub">Abhi koi clip nahi.</span>';zipBtn.hidden=true;this.hidden=true};
-dbAll().then(function(list){list.sort(function(a,b){return a.id-b.id});list.forEach(function(o){addClip(o.blob,o.s,o.e,o.meta,o.th,true)})});
+dbAll().then(function(list){list.sort(function(a,b){return a.id-b.id});list.forEach(function(o){addClip(o.blob,o.s,o.e,o.meta,o.th,true,o.len,o.ver,o.id)})});
 try{
   var cr=localStorage.getItem('cm_run');
   if(cr){
-    localStorage.removeItem('cm_run');var o=JSON.parse(cr);$('res').value='720';
+    localStorage.removeItem('cm_run');var o=JSON.parse(cr);$('exRes').value='720';
     say('Pichli dafa app clip '+o.k+'/'+o.total+' banate waqt band ho gayi thi (video '+o.w+'x'+o.h+', '+o.mb+' MB, '+o.dur+' second, export '+o.res+'). Is liye export size 720 kar diya hai. Jo clips pehle ban chuke thay wo neeche wapas aa gaye hain.','bad');
   }
 }catch(_){}
+initExport();
+window.addEventListener('beforeunload',function(ev){if(busy){ev.preventDefault();ev.returnValue=''}});
 updatePlan();
 })();
 </script>
